@@ -1,88 +1,204 @@
 
+:root {
+    --marrom: #1e7b3a;
+    --verde: #1e7b3a;
+    --verde-escuro: #145a29;
+    --branco: #ffffff;
+    --preto: #111111;
+}
+
+
+/* ---------- 2. Estilos gerais ---------- */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* borda e espaçamento entram na largura */
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    background: var(--branco);
+    color: var(--preto);
+}
+
+h1,
+h2 {
+    color: var(--marrom);
+}
+
+a {
+    color: var(--verde-escuro);
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto; /* centraliza o conteúdo */
+    padding: 24px 16px;
 }
 
 
-.cabecalho {
-    background-color: #168447;
+/* ---------- 3. Topo e menu ---------- */
+.topo {
     display: flex;
+    flex-wrap: wrap; /* quebra a linha em telas pequenas */
     justify-content: space-between;
     align-items: center;
-    padding: 15px 40px;
+    gap: 12px;
+    padding: 12px 24px;
+    background: var(--marrom);
+    border-bottom: 5px solid var(--verde);
 }
 
-.logo {
-    height: 70px;
-}
-
-.menu {
-    display: flex;
-    gap: 20px;
-}
-
-.link {
-    color: white;
+.topo a {
+    color: var(--branco);
     text-decoration: none;
 }
 
-
-
-.container {
+.topo nav {
     display: flex;
-    justify-content: center;
-    margin-top: 50px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
 }
 
-form {
-    background-color: white;
-    width: 400px;
-    padding: 25px;
+.topo nav a:hover {
+    text-decoration: underline;
+}
+
+.topo nav form {
+    margin: 0;
+}
+
+/* Nome do site com a imagem ao lado */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.logo img {
+    height: 48px;
+    width: auto; /* mantém a proporção da imagem */
+    padding: 4px;
+    background: var(--branco);
+    border-radius: 4px;
+}
+
+
+/* ---------- 4. Cartões dos projetos ---------- */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    background: var(--branco);
+    border: 1px solid var(--marrom);
+    border-top: 5px solid var(--verde);
     border-radius: 8px;
+    overflow-wrap: anywhere; /* evita que textos longos saiam do cartão */
 }
 
-h2 {
-    text-align: center;
-    margin-bottom: 25px;
-    color: #168447;
+.card h2,
+.card p {
+    margin: 0;
 }
 
-.fnome,
-.femail,
-.fsenha {
-    margin-bottom: 15px;
-}
 
-label {
-    display: block;
-    margin-bottom: 5px;
-}
-
-input {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-button {
-    width: 100%;
-    padding: 10px;
-    background-color: #168447;
-    color: white;
-    border: none;
-    border-radius: 5px;
+/* ---------- 5. Botões ---------- */
+.botao {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--branco);
+    border-radius: 6px;
+    background: var(--verde);
+    color: var(--branco);
+    font: inherit;
+    text-decoration: none;
     cursor: pointer;
 }
 
-button:hover {
-    background-color: #0d5930;
+.botao:hover {
+    background: var(--verde-escuro);
+}
+
+/* Botão de excluir */
+.botao.perigo {
+    background: var(--marrom);
+}
+
+.botao.perigo:hover {
+    background: var(--preto);
+}
+
+/* Agrupa botões lado a lado */
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* ---------- 6. Formulários ---------- */
+
+/* Caixa de login e cadastro */
+.caixa {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px;
+    background: var(--branco);
+    border: 1px solid var(--marrom);
+    border-top: 5px solid var(--verde);
+    border-radius: 8px;
+}
+
+.formulario {
+    max-width: 600px;
+}
+
+.formulario input,
+.formulario textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 9px;
+    border: 1px solid var(--marrom);
+    border-radius: 6px;
+    font: inherit;
+}
+
+
+/* ---------- 7. Pesquisa ---------- */
+.pesquisa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pesquisa input {
+    flex: 1; /* ocupa o espaço que sobrar */
+    min-width: 200px;
+    padding: 9px;
+    border: 1px solid var(--marrom);
+    border-radius: 6px;
+    font: inherit;
+}
+
+
+/* ---------- 8. Mensagens ---------- */
+.aviso {
+    padding: 12px;
+    border-left: 5px solid var(--verde);
+    background: var(--branco);
+    color: var(--preto);
 }

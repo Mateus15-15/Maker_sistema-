@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Cadastro - MAKER IFPI{% endblock %}
+
+{% block content %}
+<section class="caixa">
+  <h1>Cadastrar aluno</h1>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="botao">Cadastrar aluno</button>
+  </form>
+  <p>Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+</section>
+{% endblock %}

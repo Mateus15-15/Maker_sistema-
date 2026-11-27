@@ -1,5 +1,12 @@
-from django.shortcuts import render, redirect
+from django.contrib.auth import login
+from django.shortcuts import redirect, render
 
-# Create your views here.
-def login(request):
-    return render(request, 'accounts/login.html')
+from .forms import CadastroForm
+
+
+def cadastro(request):
+    form = CadastroForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        login(request, form.save())
+        return redirect("projects:painel_aluno")
+    return render(request, "accounts/cadastro.html", {"form": form})

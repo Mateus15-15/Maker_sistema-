@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Painel do aluno - MAKER IFPI{% endblock %}
+
+{% block content %}
+  {% for message in messages %}
+    <p class="aviso">{{ message }}</p>
+  {% endfor %}
+
+  <h1>Meus projetos</h1>
+  <p><a class="botao" href="{% url 'projects:cadastrar' %}">Cadastrar novo projeto</a></p>
+
+  <div class="grade">
+    {% for projeto in projetos %}
+      <article class="card">
+        <h2>{{ projeto.titulo }}</h2>
+        <p>{{ projeto.descricao|truncatewords:25 }}</p>
+        <div class="acoes">
+          <a class="botao" href="{% url 'projects:editar' projeto.pk %}">Editar</a>
+          <a class="botao perigo" href="{% url 'projects:excluir' projeto.pk %}">Excluir</a>
+        </div>
+      </article>
+    {% empty %}
+      <p>Você ainda não cadastrou nenhum projeto.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

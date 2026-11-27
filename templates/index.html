@@ -1,36 +1,25 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-    <title>MAKER IFPI</title>
-</head>
-<body>
-    <header class="cabecalho">
-       
-            <img src="{% static 'img/Az4OY07a_400x400.png' %}" class="logo" alt="Logo IFPI Maker" height="100">
+{% extends 'base.html' %}
+{% block title %}Projetos - MAKER IFPI{% endblock %}
 
-        <nav class="menu">
-            <a class="link ativo" href="{% url 'index' %}">Inicio</a>
-            <a class="link" href="{% url 'login' %}">Login</a>
-        </nav>
-    </header>
-
-    <main class="container">
-        <form action="" method="get">
-            <label for="nome">Nome:</label>
-            <input type="text" id="nome" name="nome" placeholder="Digite o nome do Aluno: " required>
-
-            <label for="matricula">Matrícula</label>
-            <input type="email" id="matricula" name="matricula" placeholder="Digite a matricula do aluno" required>
-
-            <label for="senha">Senha</label>
-            <input type="password">
-
-            <button type="submit">Cadastrar Aluno</button>
-        </form>     
-    </main>
-</body>
-</html>
+{% block content %}
+<section id="projetos">
+  <h1>Projetos</h1>
+  <form method="get" action="{% url 'projects:index' %}" class="pesquisa">
+    <input type="search" name="q" value="{{ busca }}" placeholder="Nome do projeto" aria-label="Nome do projeto">
+    <button type="submit" class="botao">Pesquisar</button>
+    {% if busca %}<a href="{% url 'projects:index' %}">Limpar</a>{% endif %}
+  </form>
+  <div class="grade">
+    {% for projeto in projetos %}
+      <article class="card">
+        <h2>{{ projeto.titulo }}</h2>
+        <p>{{ projeto.descricao|linebreaksbr }}</p>
+        <small>Por {{ projeto.aluno }} em {{ projeto.criado_em|date:"d/m/Y" }}</small>
+        {% if projeto.link %}<a href="{{ projeto.link }}" target="_blank" rel="noopener">Ver projeto</a>{% endif %}
+      </article>
+    {% empty %}
+      <p>{% if busca %}Nenhum projeto encontrado.{% else %}Nenhum projeto cadastrado ainda.{% endif %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
