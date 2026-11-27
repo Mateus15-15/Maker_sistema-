@@ -91,3 +91,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+CSRF_TRUSTED_ORIGINS = [
+    'https://studious-space-acorn-gx77px7qv599cw5x-8000.app.github.dev',
+]
