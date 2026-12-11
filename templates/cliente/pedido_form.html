@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Solicitar projeto - MAKER IFPI{% endblock %}
+{% block content %}
+<section class="caixa">
+  <h1>Solicitar projeto</h1>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="acoes">
+      <button type="submit" class="botao">Enviar pedido</button>
+      <a href="{% url 'projects:painel_cliente' %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

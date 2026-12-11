@@ -1,0 +1,175 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$bID3DdNvDqpVJJAYcGjXxg$GYp7HsUPp68wAsQl06Bn1WW+2rZ8w6nGD2hHcBkHGEI=",
+    "last_login": "2026-12-11T22:50:14.748Z",
+    "is_superuser": false,
+    "username": "Levi_sousa",
+    "first_name": "Levi",
+    "last_name": "",
+    "email": "levi2@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T22:27:40.694Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$x4bL4E7nW3Ir4xKHLLz0zz$5zcikB0mNKIt5jSx10nae1wnxEABREfM14+5XtNWKm8=",
+    "last_login": "2026-12-11T22:34:13.714Z",
+    "is_superuser": false,
+    "username": "Levi_Diretor",
+    "first_name": "Diretor",
+    "last_name": "",
+    "email": "diretor2@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T22:34:12.499Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$1UP2yUpXS0zXg81VltzZiP$tyAKFrBNw4KkIVp8XivlpgNpccw2gOS3Gv/N9/2z1cI=",
+    "last_login": "2026-12-11T23:02:10.687Z",
+    "is_superuser": false,
+    "username": "Diretor_teste",
+    "first_name": "Diretor1",
+    "last_name": "",
+    "email": "Diretorteste@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T22:35:03.346Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$DYoMltwg1RIR7mGYNzLMgm$DcBpRQKa/PQXOrsKRoNAPFbXB06xS2I3o5ogSn5Ji48=",
+    "last_login": "2026-12-11T22:49:28.601Z",
+    "is_superuser": false,
+    "username": "Cliente_teste",
+    "first_name": "Cliente",
+    "last_name": "",
+    "email": "cliente2@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T22:36:01.440Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "62yfofygrqcv5v4n3hv2r5k7re4dc24h",
+  "fields": {
+    "session_data": ".eJxVjMsOwiAQRf-FtSFAYRhcuvcbyPCSqoGktCvjv2uTLnR7zzn3xTxta_XbyIufEzszzU6_W6D4yG0H6U7t1nnsbV3mwHeFH3Twa0_5eTncv4NKo35rI2kCbTFMykRrcpoIJGYBwVl0rqDQgAkpGQUFpZNSyZIjGFRggzDs_QG6_zaj:1xc9Qd:-EmVNwf0dSXqAKK3fELBi5N851bweqQJSj3fqLNNhUo",
+    "expire_date": "2026-12-25T22:49:27.732Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "id313z6npfdjptcfc0y6vv31tltji6tp",
+  "fields": {
+    "session_data": ".eJxVjMsOwiAQRf-FtSFAYRhcuvcbyPCSqoGktCvjv2uTLnR7zzn3xTxta_XbyIufEzszzU6_W6D4yG0H6U7t1nnsbV3mwHeFH3Twa0_5eTncv4NKo35rI2kCbTFMykRrcpoIJGYBwVl0rqDQgAkpGQUFpZNSyZIjGFRggzDs_QG6_zaj:1xc9Qe:ju81LnySxEK0Nbu_XYLGvJW9PO-PVpZ1bR34UtLJtWs",
+    "expire_date": "2026-12-25T22:49:28.625Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "k2shb8c367h8yb2dki2xsrm0odjo41er",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-rg0lfc5g2btrHECxlE-FuDtESgHtm5n3Eilva0vbwnMaSVyEFaffrWR88LQDuufp1iX2aZ3HIndFHnSRQyd-Xg_376DlpX1rozyRRxOqjjGCrezProagCyMYhhALWgMKsnXKeHBYLFcg1BG5khfvD9PLN-Q:1xc9cw:YNSvAVdgUsjl2QxofIDVeKEnIxabh_OcRDCQFp4UhR4",
+    "expire_date": "2026-12-25T23:02:10.704Z"
+  }
+},
+{
+  "model": "projects.projeto",
+  "pk": 1,
+  "fields": {
+    "titulo": "dinossauro de brinquedo",
+    "descricao": "brinquedo de dinossauro feito com impressora 3d",
+    "link": "",
+    "video": "",
+    "imagem": "projetos/imagens/3D-printed-flexi-rex.webp",
+    "status": "concluido",
+    "prazo": null,
+    "aluno": [
+      "Levi_sousa"
+    ],
+    "criado_em": "2026-12-11T22:31:19.562Z"
+  }
+},
+{
+  "model": "projects.pedido",
+  "pk": 1,
+  "fields": {
+    "titulo": "Dado de brinquedo",
+    "descricao": "Um dado feito na impressora 3d",
+    "cliente": [
+      "Cliente_teste"
+    ],
+    "aluno": null,
+    "status": "aberto",
+    "criado_em": "2026-12-11T22:49:56.543Z"
+  }
+},
+{
+  "model": "projects.gasto",
+  "pk": 1,
+  "fields": {
+    "projeto": 1,
+    "descricao": "Tinta para pintura, pincéis, cola, materiais de acabamento, peças de montagem e demais materiais necessários para a fabricação do dinossauro de brinquedo.",
+    "valor": "5.00",
+    "data": "2026-12-11"
+  }
+},
+{
+  "model": "accounts.perfil",
+  "pk": 1,
+  "fields": {
+    "usuario": [
+      "Levi_sousa"
+    ],
+    "tipo": "aluno"
+  }
+},
+{
+  "model": "accounts.perfil",
+  "pk": 2,
+  "fields": {
+    "usuario": [
+      "Levi_Diretor"
+    ],
+    "tipo": "aluno"
+  }
+},
+{
+  "model": "accounts.perfil",
+  "pk": 3,
+  "fields": {
+    "usuario": [
+      "Diretor_teste"
+    ],
+    "tipo": "diretor"
+  }
+},
+{
+  "model": "accounts.perfil",
+  "pk": 4,
+  "fields": {
+    "usuario": [
+      "Cliente_teste"
+    ],
+    "tipo": "cliente"
+  }
+}
+]

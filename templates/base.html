@@ -4,16 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}MAKER IFPI{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
   <header class="topo">
-    <a class="logo" href="{% url 'projects:index' %}">MAKER IFPI</a>
+    <a href="/" class="logo">
+        <img src="{% static 'img/Az4OY07a_400x400.png' %}" alt="Logo Maker IFPI">
+        <span>Maker IFPI</span>
+    </a>
     <nav>
       <a href="{% url 'projects:index' %}#projetos">Projetos</a>
       {% if user.is_authenticated %}
-        <a href="{% url 'projects:painel_aluno' %}">Meu painel</a>
+        {% if user.perfil.tipo == "aluno" %}
+          <a href="{% url 'projects:painel_aluno' %}">Meu painel</a>
+        {% elif user.perfil.tipo == "cliente" %}
+          <a href="{% url 'projects:painel_cliente' %}">Meu painel</a>
+        {% elif user.perfil.tipo == "diretor" %}
+          <a href="{% url 'projects:painel_diretor' %}">Painel administrativo</a>
+        {% endif %}
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button type="submit" class="botao">Sair</button>

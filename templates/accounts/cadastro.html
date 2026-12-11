@@ -3,11 +3,11 @@
 
 {% block content %}
 <section class="caixa">
-  <h1>Cadastrar aluno</h1>
+  <h1>Criar conta</h1>
   <form method="post" class="formulario">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="botao">Cadastrar aluno</button>
+    <button type="submit" class="botao">Cadastrar</button>
   </form>
   <p>Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
 </section>

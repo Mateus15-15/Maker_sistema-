@@ -5,9 +5,7 @@ from . import views
 from .forms import LoginForm
 
 urlpatterns = [
-    path("login/", auth_views.LoginView.as_view(
-        template_name="accounts/login.html",
-        authentication_form=LoginForm), name="login"),
-    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("login/", views.login_personalizado, name="login"),
+    path("logout/", views.logout_usuario, name="logout"),
     path("cadastro/", views.cadastro, name="cadastro"),
 ]

@@ -4,7 +4,7 @@
 {% block content %}
   <section class="caixa">
     <h1>{{ titulo_pagina }}</h1>
-    <form method="post" class="formulario">
+    <form method="post" enctype="multipart/form-data" class="formulario">
       {% csrf_token %}
       {{ form.as_p }}
       <div class="acoes">

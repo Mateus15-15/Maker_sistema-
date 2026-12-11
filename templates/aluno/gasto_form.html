@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Registrar gasto - MAKER IFPI{% endblock %}
+{% block content %}
+<section class="caixa">
+  <h1>Gasto do projeto</h1>
+  <p><strong>{{ projeto.titulo }}</strong></p>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="acoes">
+      <button type="submit" class="botao">Salvar gasto</button>
+      <a href="{% url 'projects:painel_aluno' %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

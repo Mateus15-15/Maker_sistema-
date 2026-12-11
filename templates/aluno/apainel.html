@@ -9,13 +9,41 @@
   <h1>Meus projetos</h1>
   <p><a class="botao" href="{% url 'projects:cadastrar' %}">Cadastrar novo projeto</a></p>
 
+  {% if pedidos %}
+    <h2>Pedidos disponíveis</h2>
+    <div class="grade">
+      {% for pedido in pedidos %}
+        <article class="card">
+          <h3>{{ pedido.titulo }}</h3>
+          <p>{{ pedido.descricao|truncatewords:30 }}</p>
+          <small>Solicitado por {{ pedido.cliente.get_full_name|default:pedido.cliente.username }}</small>
+          <div class="acoes">
+            <form method="post" action="{% url 'projects:aceitar_pedido' pedido.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="botao">Aceitar projeto</button>
+            </form>
+            <form method="post" action="{% url 'projects:recusar_pedido' pedido.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="botao perigo">Recusar</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <div class="grade">
     {% for projeto in projetos %}
       <article class="card">
         <h2>{{ projeto.titulo }}</h2>
         <p>{{ projeto.descricao|truncatewords:25 }}</p>
+        <span class="status">{{ projeto.get_status_display }}</span>
+        {% if projeto.gastos.count %}
+          <small>{{ projeto.gastos.count }} gasto(s) registrado(s) - R$ {{ projeto.gasto_total|floatformat:2 }}</small>
+        {% endif %}
         <div class="acoes">
           <a class="botao" href="{% url 'projects:editar' projeto.pk %}">Editar</a>
+          <a class="botao" href="{% url 'projects:cadastrar_gasto' projeto.pk %}">Registrar gasto</a>
           <a class="botao perigo" href="{% url 'projects:excluir' projeto.pk %}">Excluir</a>
         </div>
       </article>

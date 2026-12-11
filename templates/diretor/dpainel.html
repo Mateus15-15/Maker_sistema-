@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Painel do diretor - MAKER IFPI{% endblock %}
+{% block content %}
+<h1>Painel administrativo</h1>
+<section class="resumo">
+  <article><strong>{{ projetos|length }}</strong><span>Projetos</span></article>
+  <article><strong>{{ pedidos|length }}</strong><span>Pedidos</span></article>
+  <article><strong>R$ {{ total_gastos|floatformat:2 }}</strong><span>Total em gastos</span></article>
+</section>
+<h2>Controle de projetos e gastos</h2>
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Projeto</th><th>Responsável</th><th>Status</th><th>Prazo</th><th>Gastos</th></tr></thead>
+    <tbody>
+      {% for projeto in projetos %}
+      <tr>
+        <td><strong>{{ projeto.titulo }}</strong></td>
+        <td>{{ projeto.aluno.get_full_name|default:projeto.aluno.username }}</td>
+        <td>{{ projeto.get_status_display }}</td>
+        <td>{% if projeto.prazo %}{{ projeto.prazo|date:"d/m/Y" }}{% else %}-{% endif %}</td>
+        <td>R$ {{ projeto.total_gastos|default:"0"|floatformat:2 }} ({{ projeto.quantidade_gastos }})</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Nenhum projeto cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>Pedidos dos clientes</h2>
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Cliente</th><th>Pedido</th><th>Status</th><th>Data</th></tr></thead>
+    <tbody>
+      {% for pedido in pedidos %}
+      <tr><td>{{ pedido.cliente.get_full_name|default:pedido.cliente.username }}</td><td><strong>{{ pedido.titulo }}</strong><br>{{ pedido.descricao }}</td><td>{{ pedido.get_status_display }}</td><td>{{ pedido.criado_em|date:"d/m/Y" }}</td></tr>
+      {% empty %}
+      <tr><td colspan="4">Nenhum pedido recebido.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

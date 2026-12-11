@@ -12,9 +12,19 @@
   <div class="grade">
     {% for projeto in projetos %}
       <article class="card">
+        {% if projeto.imagem %}
+          <img src="{{ projeto.imagem.url }}" alt="Prévia de {{ projeto.titulo }}" class="previa">
+        {% endif %}
+        {% if projeto.video %}
+          <video controls preload="metadata" class="previa">
+            <source src="{{ projeto.video.url }}" type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+        {% endif %}
         <h2>{{ projeto.titulo }}</h2>
         <p>{{ projeto.descricao|linebreaksbr }}</p>
         <small>Por {{ projeto.aluno }} em {{ projeto.criado_em|date:"d/m/Y" }}</small>
+        <span class="status">{{ projeto.get_status_display }}</span>
         {% if projeto.link %}<a href="{{ projeto.link }}" target="_blank" rel="noopener">Ver projeto</a>{% endif %}
       </article>
     {% empty %}
