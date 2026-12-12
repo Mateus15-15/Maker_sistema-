@@ -1,13 +1,9 @@
 from pathlib import Path
-
+import os
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-SECRET_KEY = 'django-insecure-o=41t7_m&-tk$_hlof*-y5d10ot92@z7#ou!ep)^#_d^elq52)'
-
-DEBUG = True
-
-ALLOWED_HOSTS = []
+SECRET_KEY = os.environ.get("SECRET_KEY", "mantenha-aqui-o-valor-que-ja-estava")
+DEBUG = os.environ.get("DEBUG", "True") == "True"
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -87,6 +83,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MAILERS = {
@@ -95,5 +92,6 @@ MAILERS = {
     },
 }
 CSRF_TRUSTED_ORIGINS = [
-    'https://studious-space-acorn-gx77px7qv599cw5x-8000.app.github.dev',
+    "https://studious-space-acorn-gx77px7qv599cw5x-8000.app.github.dev",
+    "https://makerifpi.pythonanywhere.com",
 ]
